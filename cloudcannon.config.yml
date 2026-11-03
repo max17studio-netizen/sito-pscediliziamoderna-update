@@ -1,0 +1,20 @@
+paths:
+  static: ''
+  uploads: uploads
+timezone: Europe/Paris
+markdown:
+  engine: commonmark
+  options: {}
+collections_config:
+  pages:
+    path: ''
+    icon: wysiwyg
+  lib_og:
+    path: src/lib/og
+    icon: liquor
+  scripts:
+    path: scripts
+    icon: script
+  src:
+    path: src
+    icon: abc
