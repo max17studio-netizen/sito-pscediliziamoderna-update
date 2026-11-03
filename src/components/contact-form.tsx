@@ -3,9 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { services } from "@/lib/site";
-
-const STORAGE_KEY = "psc-preventivi";
+import { company, services } from "@/lib/site";
 
 type Payload = {
   nome: string;
@@ -14,11 +12,30 @@ type Payload = {
   comune: string;
   servizio: string;
   messaggio: string;
-  at: string;
 };
 
+function mailtoFor(payload: Payload) {
+  const servizioLabel =
+    services.find((s) => s.slug === payload.servizio)?.title ||
+    (payload.servizio === "altro" ? "Altro" : payload.servizio || "Non indicato");
+  const subject = `Richiesta preventivo — ${payload.nome}`;
+  const body = [
+    "Richiesta di preventivo dal sito P.S.C. Edilizia Moderna",
+    "",
+    `Nome: ${payload.nome}`,
+    `Telefono: ${payload.telefono}`,
+    `Email: ${payload.email || "Non indicata"}`,
+    `Comune: ${payload.comune || "Non indicato"}`,
+    `Lavoro: ${servizioLabel}`,
+    "",
+    "Descrizione:",
+    payload.messaggio,
+  ].join("\n");
+  return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
-  const [sent, setSent] = useState(false);
+  const [sentHref, setSentHref] = useState("");
   const [error, setError] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -32,7 +49,6 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       comune: String(data.get("comune") ?? "").trim(),
       servizio: String(data.get("servizio") ?? "").trim(),
       messaggio: String(data.get("messaggio") ?? "").trim(),
-      at: new Date().toISOString(),
     };
 
     if (!payload.nome || !payload.telefono || !payload.messaggio) {
@@ -44,28 +60,35 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       return;
     }
 
-    try {
-      const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as Payload[];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([payload, ...prev].slice(0, 20)));
-    } catch {
-      /* ignore quota */
+    const href = mailtoFor(payload);
+    if (!href.startsWith(`mailto:${company.email}?`)) {
+      setError("Indirizzo di destinazione non valido.");
+      return;
     }
-    setSent(true);
+    window.location.href = href;
+    setSentHref(href);
   }
 
-  if (sent) {
+  if (sentHref) {
     return (
       <div className="rounded-xl bg-surface px-6 py-10">
         <p className="text-xs font-medium tracking-[0.22em] uppercase text-primary">
-          Richiesta inviata
+          Email pronta
         </p>
         <h3 className="mt-3 font-display text-3xl font-medium">
-          Grazie, vi ricontattiamo a breve.
+          Manca solo l’invio.
         </h3>
         <p className="mt-4 max-w-md text-muted">
-          Abbiamo registrato la vostra richiesta. Per urgenze potete chiamare o
-          scrivere su WhatsApp: rispondiamo in orario di ufficio.
+          Si è aperta la vostra posta, già indirizzata a {company.email}, con i
+          dati del preventivo. Premete Invia in quel messaggio: solo così la
+          richiesta arriva in casella.
         </p>
+        <a
+          href={sentHref}
+          className="mt-6 inline-flex text-sm font-medium text-primary hover:opacity-80"
+        >
+          Riapri l’email se non si è aperta
+        </a>
       </div>
     );
   }

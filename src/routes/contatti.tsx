@@ -31,11 +31,18 @@ function Contatti() {
         <div className="md:col-span-5">
           <h2 className="font-display text-3xl font-medium">Sede</h2>
           <address className="mt-4 not-italic leading-relaxed text-muted">
-            {company.legalName}
-            <br />
-            {company.address}
-            <br />
-            {company.zip} {company.city} ({company.province})
+            <a
+              href={company.maps}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-primary/40 underline-offset-4 hover:text-primary"
+            >
+              {company.legalName}
+              <br />
+              {company.address}
+              <br />
+              {company.zip} {company.city} ({company.province})
+            </a>
           </address>
           <ul className="mt-8 space-y-3 text-base">
             <li>
