@@ -61,11 +61,12 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     }
 
     const href = mailtoFor(payload);
-    if (!href.startsWith(`mailto:${company.email}?`)) {
-      setError("Indirizzo di destinazione non valido.");
-      return;
-    }
-    window.location.href = href;
+    const link = document.createElement("a");
+    link.href = href;
+    link.rel = "noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     setSentHref(href);
   }
 
@@ -162,7 +163,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         </p>
       ) : null}
       <Button type="submit" size="lg">
-        Invia richiesta
+        Richiedi preventivo
       </Button>
     </form>
   );

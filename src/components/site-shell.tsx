@@ -92,7 +92,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               variant={inverted ? "inverse" : "primary"}
               className="hidden sm:inline-flex"
             >
-              <Link to="/contatti">Preventivo</Link>
+              <Link to="/contatti" hash="richiedi-preventivo">Preventivo</Link>
             </Button>
             <button
               type="button"
@@ -250,7 +250,7 @@ export function CtaBand() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="inverse" size="lg">
-            <Link to="/contatti">Richiedi preventivo</Link>
+            <Link to="/contatti" hash="richiedi-preventivo">Richiedi preventivo</Link>
           </Button>
           <Button asChild variant="inverseOutline" size="lg">
             <a href={company.whatsapp}>WhatsApp</a>

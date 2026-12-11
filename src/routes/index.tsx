@@ -54,7 +54,7 @@ function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="primary" size="lg">
-              <Link to="/contatti">Richiedi preventivo</Link>
+              <Link to="/contatti" hash="richiedi-preventivo">Richiedi preventivo</Link>
             </Button>
             <Button asChild variant="inverseOutline" size="lg">
               <Link to="/lavori">Guarda i lavori</Link>

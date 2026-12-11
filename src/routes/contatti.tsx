@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contatti")({
       {
         name: "description",
         content:
-          "Preventivo gratuito. Via Caravaggio 26/D, Lissone. Cell. 350 0298060 — Email: pscediliziamodernasrl@gmail.com.",
+          "Preventivo gratuito. Via Caravaggio 26/D, Lissone. Cell. 350 0298060 — Email: commercialepscsrl@gmail.com.",
       },
     ],
   }),
@@ -84,7 +84,7 @@ function Contatti() {
             Apri in Google Maps
           </a>
         </div>
-        <div className="md:col-span-7">
+        <div id="richiedi-preventivo" className="scroll-mt-36 md:col-span-7">
           <ContactForm />
         </div>
       </section>

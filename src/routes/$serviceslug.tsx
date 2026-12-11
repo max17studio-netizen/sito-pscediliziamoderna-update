@@ -62,7 +62,7 @@ function ServiceDetailComponent() {
             <div className="mt-10 bg-surface rounded-xl p-6 border border-border">
               <h3 className="text-lg font-semibold">Richiedi un preventivo per questo servizio</h3>
               <p className="mt-2 text-sm text-muted">Effettuiamo sopralluoghi gratuiti a Lissone, in tutta la provincia di Monza e Brianza e nell'area della Lombardia.</p>
-              <Link to="/contatti" className="mt-4 inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-fg hover:opacity-90 transition-opacity">
+              <Link to="/contatti" hash="richiedi-preventivo" className="mt-4 inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-fg hover:opacity-90 transition-opacity">
                 Richiedi sopralluogo gratuito
               </Link>
             </div>
