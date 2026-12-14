@@ -2,8 +2,10 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Logo } from "@/components/logo";
+import { CookieBanner } from "@/components/cookie-banner";
 import { Button } from "@/components/ui/button";
 import { company, nav } from "@/lib/site";
+import { openCookieConsent } from "@/lib/cookie-consent";
 import { cn } from "@/lib/utils";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -142,6 +144,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main id="contenuto">{children}</main>
 
       <SiteFooter />
+      <CookieBanner />
 
       {!open ? (
         <a
@@ -230,6 +233,13 @@ function SiteFooter() {
             P. IVA / C.F. {company.vat} · REA {company.rea}
           </p>
           <p>© {new Date().getFullYear()} {company.legalName}</p>
+          <button
+            type="button"
+            onClick={openCookieConsent}
+            className="text-left hover:opacity-70"
+          >
+            Gestisci Cookie
+          </button>
         </div>
       </div>
     </footer>
