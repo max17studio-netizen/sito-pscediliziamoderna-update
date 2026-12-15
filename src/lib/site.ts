@@ -221,78 +221,75 @@ export const services: Service[] = [
   },
 ];
 
-export type Project = {
+export type Work = {
   slug: string;
+  service: string;
   title: string;
   place: string;
-  year: string;
-  type: string;
-  image: string;
   summary: string;
+  images: string[];
 };
 
-export const projects: Project[] = [
+export const works: Work[] = [
   {
-    slug: "villa-lissone",
-    title: "Villa unifamiliare",
-    place: "Lissone",
-    year: "2025",
-    type: "Ristrutturazione completa",
-    image: "/images/hero.jpg",
+    slug: "villa-monza-brianza",
+    service: "ristrutturazioni",
+    title: "Villa, prima e dopo",
+    place: "Monza e Brianza",
     summary:
-      "Rifacimento di involucro, infissi e interni. Nuovo cappotto, serramenti in bronzo, finiture in calce e parquet.",
+      "Rifacimento di una villa: dal cantiere aperto all’involucro finito, con facciata intonacata e serramenti.",
+    images: ["/images/lavori/ristrutturazioni-monzabrianza-01.jpg"],
   },
   {
-    slug: "appartamento-monza",
-    title: "Appartamento d’epoca",
-    place: "Monza",
-    year: "2024",
-    type: "Ristrutturazione interni",
-    image: "/images/living.jpg",
-    summary:
-      "Demolizioni interne, nuovi impianti, cartongesso e tinte a calce. Soggiorno aperto sulla cucina, parquet a doghe larghe.",
-  },
-  {
-    slug: "cucina-desio",
-    title: "Casa a schiera",
-    place: "Desio",
-    year: "2025",
-    type: "Finiture e cucina",
-    image: "/images/kitchen.jpg",
-    summary:
-      "Rifacimento della zona giorno: cucina su misura, piano in marmo, terrazzo a terra e nuova illuminazione.",
-  },
-  {
-    slug: "bagno-seregno",
-    title: "Suite da bagno",
-    place: "Seregno",
-    year: "2024",
-    type: "Impianti e finiture",
-    image: "/images/bathroom.jpg",
-    summary:
-      "Due bagni rifatti da traccia: sanitari, doccia walk-in, rivestimenti in gres e rubinetteria in ottone.",
-  },
-  {
-    slug: "facciata-muggio",
+    slug: "facciata-lissone",
+    service: "facciate",
     title: "Palazzina residenziale",
-    place: "Muggiò",
-    year: "2023",
-    type: "Facciata e cappotto",
-    image: "/images/facade.jpg",
+    place: "Lissone",
     summary:
-      "Restauro di intonaci e cornici, cappotto termico, tinteggiatura e sistemazione dei davanzali.",
+      "Facciata di una palazzina a Lissone: intonaco, tinteggiatura, balconi e serramenti.",
+    images: [
+      "/images/lavori/facciate-lissone-01.jpg",
+      "/images/lavori/facciate-lissone-02.jpg",
+      "/images/lavori/facciate-lissone-03.jpg",
+    ],
   },
   {
-    slug: "attico-vimercate",
-    title: "Attico sotto tetto",
-    place: "Vimercate",
-    year: "2024",
-    type: "Recupero sottotetto",
-    image: "/images/attic.jpg",
+    slug: "soppalco-acciaio",
+    service: "carpenteria-metallica",
+    title: "Soppalco in acciaio",
+    place: "",
     summary:
-      "Recupero di un sottotetto: isolamento in copertura, travi a vista, lucernari e pavimento in rovere.",
+      "Soppalco metallico con piano in lamiera e parapetto in tubolare, montato in interno.",
+    images: ["/images/lavori/carpenteria-metallica-01.jpg"],
+  },
+  {
+    slug: "cantiere-pavia",
+    service: "carpenteria-metallica",
+    title: "Strutture in cantiere",
+    place: "Pavia",
+    summary:
+      "Gabbie di armatura e strutture metalliche predisposte in un cantiere a Pavia.",
+    images: ["/images/lavori/carpenteria-metallica-pavia-01.jpg"],
+  },
+  {
+    slug: "isolamento-interno",
+    service: "isolamenti",
+    title: "Isolamento interno e pavimento radiante",
+    place: "",
+    summary:
+      "Isolamento delle pareti, rasatura e posa del riscaldamento a pavimento nello stesso intervento.",
+    images: [
+      "/images/lavori/isolamenti-01.jpg",
+      "/images/lavori/isolamenti-02.jpg",
+      "/images/lavori/isolamenti-03.jpg",
+      "/images/lavori/isolamenti-04.jpg",
+    ],
   },
 ];
+
+export function worksFor(serviceSlug: string) {
+  return works.filter((work) => work.service === serviceSlug);
+}
 
 export const processSteps = [
   {

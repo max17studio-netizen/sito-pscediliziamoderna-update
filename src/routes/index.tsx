@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { company, processSteps, projects, services } from "@/lib/site";
+import { company, processSteps, services, works } from "@/lib/site";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -198,22 +198,24 @@ function Home() {
             </Button>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {projects.slice(0, 3).map((p) => (
+            {works.slice(0, 3).map((p) => (
               <article key={p.slug} className="group">
                 <div className="overflow-hidden rounded-xl">
                   <img
-                    src={p.image}
-                    alt={`${p.title} a ${p.place}`}
+                    src={p.images[0]}
+                    alt={p.place ? `${p.title}, ${p.place}` : p.title}
                     className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
                 <p className="mt-4 text-xs tracking-[0.18em] uppercase text-muted">
-                  {p.place} · {p.year}
+                  {p.place || "Cantiere"}
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-medium">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-sm text-muted">{p.type}</p>
+                <p className="mt-2 text-sm text-muted">
+                  {services.find((s) => s.slug === p.service)?.title}
+                </p>
               </article>
             ))}
           </div>

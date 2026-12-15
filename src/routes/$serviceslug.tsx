@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
-import { services, projects } from "@/lib/site";
+import { services, worksFor } from "@/lib/site";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/$serviceslug")({
@@ -24,11 +24,7 @@ function ServiceDetailComponent() {
     );
   }
 
-  // Filtra automaticamente i progetti associati a questa categoria
-  const relatedProjects = projects.filter((p) => 
-    p.type.toLowerCase().includes(service.title.toLowerCase()) || 
-    p.summary.toLowerCase().includes(service.title.toLowerCase())
-  );
+  const related = worksFor(service.slug);
 
   return (
     <SiteShell>
@@ -91,26 +87,41 @@ function ServiceDetailComponent() {
             </Link>
           </div>
 
-          {relatedProjects.length > 0 ? (
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
-              {relatedProjects.map((p) => (
-                <article key={p.slug} className="group">
-                  <div className="overflow-hidden rounded-xl border border-border bg-surface aspect-[16/9]">
-                    <img
-                      src={p.image}
-                      alt={`${p.title} a ${p.place}`}
-                      className="h-full w-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
-                    />
+          {related.length > 0 ? (
+            <div className="mt-10 space-y-12">
+              {related.map((work) => (
+                <article key={work.slug}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-2xl font-medium">{work.title}</h3>
+                    {work.place ? (
+                      <p className="text-xs tracking-[0.18em] uppercase text-muted">
+                        {work.place}
+                      </p>
+                    ) : null}
                   </div>
-                  <div className="mt-4 flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl font-medium">{p.title}</h3>
-                    <p className="text-xs tracking-[0.18em] uppercase text-muted">
-                      {p.place} · {p.year}
-                    </p>
-                  </div>
-                  <p className="mt-2 text-sm text-muted leading-relaxed line-clamp-2">
-                    {p.summary}
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                    {work.summary}
                   </p>
+                  <div
+                    className={
+                      work.images.length === 1
+                        ? "mt-4"
+                        : "mt-4 grid gap-4 sm:grid-cols-2"
+                    }
+                  >
+                    {work.images.map((src, index) => (
+                      <img
+                        key={src}
+                        src={src}
+                        alt={
+                          work.images.length > 1
+                            ? `${work.title}, foto ${index + 1}`
+                            : work.title
+                        }
+                        className="aspect-[4/3] w-full rounded-xl border border-border object-cover"
+                      />
+                    ))}
+                  </div>
                 </article>
               ))}
             </div>
