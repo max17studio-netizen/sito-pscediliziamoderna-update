@@ -2,28 +2,21 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { company, processSteps, services, works } from "@/lib/site";
+import { processSteps, services, works } from "@/lib/site";
+import { businessJsonLd, pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () => ({
+    ...pageHead(
+      "Impresa edile a Lissone",
+      "P.S.C. Edilizia Moderna S.r.l., impresa edile a Lissone (MB). Ristrutturazioni chiavi in mano, costruzioni, isolamenti, impianti e finiture in Monza e Brianza.",
+      "/",
+    ),
+  }),
+});
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "GeneralContractor",
-  name: company.legalName,
-  image: "/images/hero.jpg",
-  telephone: company.mobileHref.replace("tel:", ""),
-  email: company.pec,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address,
-    addressLocality: company.city,
-    postalCode: company.zip,
-    addressRegion: company.province,
-    addressCountry: "IT",
-  },
-  url: "https://www.instagram.com/p.s.c.ediliziamoderna/",
-  areaServed: "Monza e Brianza",
-};
+const jsonLd = businessJsonLd();
 
 function Home() {
   return (

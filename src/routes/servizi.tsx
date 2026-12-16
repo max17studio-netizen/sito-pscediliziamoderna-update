@@ -3,18 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand, SiteShell } from "@/components/site-shell";
 import { PageHero } from "@/components/PageHero";
 import { services } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/servizi")({
   component: Servizi,
   head: () => ({
-    meta: [
-      { title: "Servizi — P.S.C. Edilizia Moderna" },
-      {
-        name: "description",
-        content:
-          "Ristrutturazioni chiavi in mano, costruzioni, isolamenti, impianti idraulici ed elettrici, carpenteria metallica, infissi e facciate a Lissone.",
-      },
-    ],
+    ...pageHead(
+      "Servizi edili a Lissone",
+      "Ristrutturazioni chiavi in mano, costruzioni, isolamenti, impianti idraulici ed elettrici, carpenteria metallica, infissi e facciate a Lissone e in Brianza.",
+      "/servizi",
+    ),
   }),
 });
 

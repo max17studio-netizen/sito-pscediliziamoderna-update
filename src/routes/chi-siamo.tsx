@@ -2,18 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand, SiteShell } from "@/components/site-shell";
 import { PageHero } from "@/components/PageHero";
 import { company } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/chi-siamo")({
   component: ChiSiamo,
   head: () => ({
-    meta: [
-      { title: "Chi siamo — P.S.C. Edilizia Moderna" },
-      {
-        name: "description",
-        content:
-          "P.S.C. Edilizia Moderna S.r.l. è un’impresa edile di Lissone. Oltre quarant’anni di cantiere in Monza e Brianza.",
-      },
-    ],
+    ...pageHead(
+      "Chi siamo",
+      "P.S.C. Edilizia Moderna S.r.l. è un’impresa edile di Lissone. Oltre quarant’anni di cantiere tra Lissone, Monza e la Brianza.",
+      "/chi-siamo",
+    ),
   }),
 });
 

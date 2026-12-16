@@ -3,18 +3,16 @@ import { ContactForm } from "@/components/contact-form";
 import { SiteShell } from "@/components/site-shell";
 import { PageHero } from "@/components/PageHero";
 import { company } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contatti")({
   component: Contatti,
   head: () => ({
-    meta: [
-      { title: "Contatti — P.S.C. Edilizia Moderna" },
-      {
-        name: "description",
-        content:
-          "Preventivo gratuito. Via Caravaggio 26/D, Lissone. Cell. 350 0298060 — Email: commercialepscsrl@gmail.com.",
-      },
-    ],
+    ...pageHead(
+      "Contatti e preventivo a Lissone",
+      `Preventivo gratuito a Lissone e in Brianza. Sede in ${company.address}, ${company.city}. Cell. ${company.mobile}. Email ${company.email}.`,
+      "/contatti",
+    ),
   }),
 });
 

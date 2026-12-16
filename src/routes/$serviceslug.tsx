@@ -1,10 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
 import { services, worksFor } from "@/lib/site";
+import { pageHead, serviceJsonLd } from "@/lib/seo";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/$serviceslug")({
   component: ServiceDetailComponent,
+  head: ({ params }) => {
+    const service = services.find((item) => item.slug === params.serviceslug);
+    if (!service) {
+      return {
+        meta: [
+          { title: "Servizio non trovato — P.S.C. Edilizia Moderna" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    return {
+      ...pageHead(
+        `${service.title} a Lissone`,
+        `${service.lead} Impresa edile a Lissone e in Monza e Brianza.`,
+        `/${service.slug}`,
+      ),
+    };
+  },
 });
 
 function ServiceDetailComponent() {
@@ -28,6 +47,10 @@ function ServiceDetailComponent() {
 
   return (
     <SiteShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(service)) }}
+      />
       <div className="mx-auto max-w-6xl px-5 py-32 md:py-40">
         <Link to="/servizi" className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg mb-8 transition-colors">
           <ArrowLeft className="size-4" /> Torna ai servizi
@@ -44,7 +67,7 @@ function ServiceDetailComponent() {
 
             {/* Punti di forza / Caratteristiche del servizio */}
             <div className="mt-8">
-              <h3 className="text-sm font-semibold tracking-wider uppercase text-fg/50">Cosa include l'intervento:</h3>
+              <h2 className="text-sm font-semibold tracking-wider uppercase text-fg/50">Cosa include l'intervento:</h2>
               <ul className="mt-4 space-y-2.5">
                 {service.points?.map((point, index) => (
                   <li key={index} className="flex items-center gap-3 text-sm text-fg/80">
@@ -56,7 +79,7 @@ function ServiceDetailComponent() {
             </div>
             
             <div className="mt-10 bg-surface rounded-xl p-6 border border-border">
-              <h3 className="text-lg font-semibold">Richiedi un preventivo per questo servizio</h3>
+              <h2 className="text-lg font-semibold">Richiedi un preventivo per questo servizio</h2>
               <p className="mt-2 text-sm text-muted">Effettuiamo sopralluoghi gratuiti a Lissone, in tutta la provincia di Monza e Brianza e nell'area della Lombardia.</p>
               <Link to="/contatti" hash="richiedi-preventivo" className="mt-4 inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-fg hover:opacity-90 transition-opacity">
                 Richiedi sopralluogo gratuito

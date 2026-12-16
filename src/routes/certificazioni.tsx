@@ -1,9 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Download } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/certificazioni")({
   component: CertificazioniComponent,
+  head: () => ({
+    ...pageHead(
+      "Certificazione ISO 9001 e attestazione SOA",
+      "Certificazione ISO 9001:2015 e attestazione SOA di P.S.C. Edilizia Moderna S.r.l., impresa edile a Lissone. Documenti scaricabili.",
+      "/certificazioni",
+    ),
+  }),
 });
 
 function CertificazioniComponent() {

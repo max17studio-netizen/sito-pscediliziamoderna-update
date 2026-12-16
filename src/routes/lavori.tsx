@@ -2,18 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand, SiteShell } from "@/components/site-shell";
 import { PageHero } from "@/components/PageHero";
 import { works } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/lavori")({
   component: Lavori,
   head: () => ({
-    meta: [
-      { title: "Lavori — P.S.C. Edilizia Moderna" },
-      {
-        name: "description",
-        content:
-          "Cantieri di P.S.C. Edilizia Moderna: ristrutturazioni, facciate, carpenteria metallica e isolamenti.",
-      },
-    ],
+    ...pageHead(
+      "Lavori edili a Lissone e in Brianza",
+      "Foto dei cantieri di P.S.C. Edilizia Moderna: ristrutturazioni, facciate, carpenteria metallica e isolamenti a Lissone, in Brianza e fuori provincia.",
+      "/lavori",
+    ),
   }),
 });
 
