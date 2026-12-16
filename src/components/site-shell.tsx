@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { CookieBanner } from "@/components/cookie-banner";
 import { Button } from "@/components/ui/button";
-import { company, nav } from "@/lib/site";
+import { company, nav, services } from "@/lib/site";
 import { openCookieConsent } from "@/lib/cookie-consent";
 import { cn } from "@/lib/utils";
 
@@ -164,15 +164,15 @@ function SiteFooter() {
   return (
     <footer className="border-t border-border bg-ink text-ink-fg">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <Logo inverted size="footer" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-fg/70">
             Impresa edile a Lissone. Costruzioni, ristrutturazioni chiavi in
             mano e finiture in Monza e Brianza.
           </p>
         </div>
-        <div className="md:col-span-3">
-          <p className="text-xs font-large tracking-[0.18em] uppercase text-ink-fg/50">
+        <div className="md:col-span-2">
+          <p className="text-xs font-medium tracking-[0.18em] uppercase text-ink-fg/50">
             Pagine
           </p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -185,7 +185,25 @@ function SiteFooter() {
             ))}
           </ul>
         </div>
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
+          <p className="text-xs font-medium tracking-[0.18em] uppercase text-ink-fg/50">
+            Servizi
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  to="/$serviceslug"
+                  params={{ serviceslug: service.slug }}
+                  className="hover:opacity-70"
+                >
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-3">
           <p className="text-xs font-medium tracking-[0.18em] uppercase text-ink-fg/50">
             Sede
           </p>

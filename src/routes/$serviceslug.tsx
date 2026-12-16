@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { services, worksFor } from "@/lib/site";
 import { pageHead, serviceJsonLd } from "@/lib/seo";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/$serviceslug")({
   component: ServiceDetailComponent,
@@ -52,9 +53,13 @@ function ServiceDetailComponent() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(service)) }}
       />
       <div className="mx-auto max-w-6xl px-5 py-32 md:py-40">
-        <Link to="/servizi" className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg mb-8 transition-colors">
-          <ArrowLeft className="size-4" /> Torna ai servizi
-        </Link>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Servizi", href: "/servizi" },
+            { label: service.title, href: `/${service.slug}` },
+          ]}
+        />
 
         <div className="grid gap-12 md:grid-cols-12 items-start">
           <div className="md:col-span-7">
@@ -153,6 +158,25 @@ function ServiceDetailComponent() {
               Le foto dei nuovi cantieri per questa specifica categoria sono in fase di caricamento ed elaborazione tecnica.
             </div>
           )}
+        </section>
+
+        <section className="mt-16 border-t border-border pt-12">
+          <h2 className="font-display text-3xl font-medium">Altri servizi</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {services
+              .filter((item) => item.slug !== service.slug)
+              .map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    to="/$serviceslug"
+                    params={{ serviceslug: item.slug }}
+                    className="text-sm font-medium hover:text-primary"
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
         </section>
       </div>
     </SiteShell>

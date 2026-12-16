@@ -5,6 +5,7 @@ export const Route = createFileRoute("/servizi/$slug")({
     throw redirect({
       to: "/$serviceslug",
       params: { serviceslug: params.slug },
+      statusCode: 301,
     });
   },
 });
