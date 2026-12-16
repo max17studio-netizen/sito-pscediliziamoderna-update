@@ -94,8 +94,8 @@ function Home() {
           {services.slice(0, 6).map((s) => (
             <Link
               key={s.slug}
-              to="/servizi/$slug"
-              params={{ slug: s.slug }}
+              to="/$serviceslug"
+              params={{ serviceslug: s.slug }}
               className="group overflow-hidden rounded-xl bg-surface transition-transform duration-200 hover:-translate-y-0.5"
             >
               <div className="aspect-[4/3] overflow-hidden">

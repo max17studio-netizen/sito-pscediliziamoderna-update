@@ -18,6 +18,7 @@ import { Route as LavoriRouteImport } from './routes/lavori'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ServiziRouteImport } from './routes/servizi'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ServiziSlugRouteImport } from './routes/servizi/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiziSlugRoute = ServiziSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ServiziRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,8 +79,9 @@ export interface FileRoutesByFullPath {
   '/contatti': typeof ContattiRoute
   '/lavori': typeof LavoriRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/servizi': typeof ServiziRoute
+  '/servizi': typeof ServiziRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/servizi/$slug': typeof ServiziSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -84,8 +91,9 @@ export interface FileRoutesByTo {
   '/contatti': typeof ContattiRoute
   '/lavori': typeof LavoriRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/servizi': typeof ServiziRoute
+  '/servizi': typeof ServiziRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/servizi/$slug': typeof ServiziSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -96,8 +104,9 @@ export interface FileRoutesById {
   '/contatti': typeof ContattiRoute
   '/lavori': typeof LavoriRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/servizi': typeof ServiziRoute
+  '/servizi': typeof ServiziRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/servizi/$slug': typeof ServiziSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/servizi'
     | '/sitemap.xml'
+    | '/servizi/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/servizi'
     | '/sitemap.xml'
+    | '/servizi/$slug'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/servizi'
     | '/sitemap.xml'
+    | '/servizi/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -143,7 +155,7 @@ export interface RootRouteChildren {
   ContattiRoute: typeof ContattiRoute
   LavoriRoute: typeof LavoriRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
-  ServiziRoute: typeof ServiziRoute
+  ServiziRoute: typeof ServiziRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -212,8 +224,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/servizi/$slug': {
+      id: '/servizi/$slug'
+      path: '/$slug'
+      fullPath: '/servizi/$slug'
+      preLoaderRoute: typeof ServiziSlugRouteImport
+      parentRoute: typeof ServiziRoute
+    }
   }
 }
+
+interface ServiziRouteChildren {
+  ServiziSlugRoute: typeof ServiziSlugRoute
+}
+
+const ServiziRouteChildren: ServiziRouteChildren = {
+  ServiziSlugRoute: ServiziSlugRoute,
+}
+
+const ServiziRouteWithChildren =
+  ServiziRoute._addFileChildren(ServiziRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -223,7 +253,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContattiRoute: ContattiRoute,
   LavoriRoute: LavoriRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
-  ServiziRoute: ServiziRoute,
+  ServiziRoute: ServiziRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
