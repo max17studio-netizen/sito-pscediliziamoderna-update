@@ -332,7 +332,14 @@ export const works: Work[] = [
     place: "Lissone",
     summary:
       "Rifacimento della copertura a Lissone: listellatura, telo e posa delle tegole.",
-    images: ["/images/lavori/infissi-lissone-01.webp"],
+    images: [
+      "/images/lavori/infissi-lissone-01.webp",
+      "/images/lavori/infissi-lissone-02.jpg",
+      "/images/lavori/infissi-lissone-03.jpg",
+      "/images/lavori/infissi-lissone-04.jpg",
+      "/images/lavori/infissi-lissone-05.jpg",
+      "/images/lavori/infissi-lissone-06.jpg",
+    ],
   },
   {
     slug: "finiture-interne",
@@ -370,6 +377,73 @@ export const works: Work[] = [
     images: [
       "/images/lavori/facciate-01.webp",
       "/images/lavori/facciate-02.webp",
+    ],
+  },
+  {
+    slug: "bagno-bianco",
+    service: "ristrutturazioni",
+    title: "Bagno bianco",
+    place: "",
+    summary:
+      "Bagno con mobile sospeso, specchio tondo e doccia in marmo chiaro.",
+    images: [
+      "/images/lavori/ristrutturazioni-bagno-2-01.jpg",
+      "/images/lavori/ristrutturazioni-bagno-2-02.jpg",
+    ],
+  },
+  {
+    slug: "bagno-marmo-scuro",
+    service: "ristrutturazioni",
+    title: "Bagno in marmo scuro",
+    place: "",
+    summary:
+      "Rivestimento in gres effetto marmo scuro, con doccia e impianti a vista in fase di posa.",
+    images: [
+      "/images/lavori/ristrutturazioni-bagno-3-01.jpg",
+      "/images/lavori/ristrutturazioni-bagno-3-02.jpg",
+      "/images/lavori/ristrutturazioni-bagno-3-03.jpg",
+      "/images/lavori/ristrutturazioni-bagno-3-04.jpg",
+    ],
+  },
+  {
+    slug: "bagno-grigio",
+    service: "ristrutturazioni",
+    title: "Bagno grigio",
+    place: "",
+    summary:
+      "Bagno con rivestimento grigio, termoarredo, sanitari e piatto doccia.",
+    images: [
+      "/images/lavori/ristrutturazioni-bagno-4-02.jpg",
+      "/images/lavori/ristrutturazioni-bagno-4-04.jpg",
+      "/images/lavori/ristrutturazioni-bagno-4-03.jpg",
+    ],
+  },
+  {
+    slug: "bagno-vasca",
+    service: "ristrutturazioni",
+    title: "Bagno con vasca",
+    place: "",
+    summary:
+      "Bagno finito con vasca freestanding, doppio lavabo, doccia e sanitari.",
+    images: [
+      "/images/lavori/ristrutturazioni-bagno-5-03.jpg",
+      "/images/lavori/ristrutturazioni-bagno-5-04.jpg",
+      "/images/lavori/ristrutturazioni-bagno-5-02.jpg",
+      "/images/lavori/ristrutturazioni-bagno-5-01.jpg",
+    ],
+  },
+  {
+    slug: "riscaldamento-pavimento",
+    service: "impianti-idraulici",
+    title: "Riscaldamento a pavimento",
+    place: "",
+    summary:
+      "Posa dei circuiti radianti e del collettore, prima del massetto.",
+    images: [
+      "/images/lavori/impianti-idraulici-pavimento-01.jpg",
+      "/images/lavori/impianti-idraulici-pavimento-02.jpg",
+      "/images/lavori/impianti-idraulici-pavimento-03.jpg",
+      "/images/lavori/impianti-idraulici-pavimento-04.jpg",
     ],
   },
 ];
