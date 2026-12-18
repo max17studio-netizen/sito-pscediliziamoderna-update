@@ -285,6 +285,93 @@ export const works: Work[] = [
       "/images/lavori/isolamenti-04.jpg",
     ],
   },
+  {
+    slug: "costruzione-tavazzano",
+    service: "costruzioni",
+    title: "Nuova costruzione",
+    place: "Tavazzano",
+    summary:
+      "Edificio in costruzione a Tavazzano: struttura in cemento armato, murature in laterizio e cappotto in corso.",
+    images: [
+      "/images/lavori/costruzioni-tavazzano-01.jpg",
+      "/images/lavori/costruzioni-tavazzano-02.jpg",
+      "/images/lavori/costruzioni-tavazzano-03.jpg",
+      "/images/lavori/costruzioni-tavazzano-04.jpg",
+      "/images/lavori/costruzioni-tavazzano-05.jpg",
+      "/images/lavori/costruzioni-tavazzano-06.jpg",
+      "/images/lavori/costruzioni-tavazzano-07.jpg",
+    ],
+  },
+  {
+    slug: "armature-tavazzano",
+    service: "carpenteria-metallica",
+    title: "Armature di fondazione",
+    place: "Tavazzano",
+    summary:
+      "Gabbie di armatura e platea predisposte per una nuova costruzione a Tavazzano.",
+    images: [
+      "/images/lavori/carpenteria-metallica-tavazzano-01.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-02.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-03.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-04.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-05.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-06.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-07.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-08.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-09.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-10.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-11.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-12.jpg",
+      "/images/lavori/carpenteria-metallica-tavazzano-13.jpg",
+    ],
+  },
+  {
+    slug: "copertura-lissone",
+    service: "infissi",
+    title: "Copertura",
+    place: "Lissone",
+    summary:
+      "Rifacimento della copertura a Lissone: listellatura, telo e posa delle tegole.",
+    images: ["/images/lavori/infissi-lissone-01.webp"],
+  },
+  {
+    slug: "finiture-interne",
+    service: "finiture",
+    title: "Finiture interne",
+    place: "",
+    summary:
+      "Sottotetto e ambienti interni in fase di finitura: travi a vista, mensole e rasature.",
+    images: [
+      "/images/lavori/finiture-01.webp",
+      "/images/lavori/finiture-02.webp",
+      "/images/lavori/finiture-03.webp",
+    ],
+  },
+  {
+    slug: "bagno",
+    service: "ristrutturazioni",
+    title: "Rifacimento bagno",
+    place: "",
+    summary:
+      "Bagno rifatto: doccia in vetro, rivestimenti, termoarredo e pavimento.",
+    images: [
+      "/images/lavori/ristrutturazioni-bagno-01.webp",
+      "/images/lavori/ristrutturazioni-bagno-02.webp",
+      "/images/lavori/ristrutturazioni-bagno-03.webp",
+    ],
+  },
+  {
+    slug: "facciate",
+    service: "facciate",
+    title: "Facciate e ingresso",
+    place: "",
+    summary:
+      "Intonaco e tinteggiatura di una facciata, e sistemazione dell’ingresso con pensilina e cassette postali.",
+    images: [
+      "/images/lavori/facciate-01.webp",
+      "/images/lavori/facciate-02.webp",
+    ],
+  },
 ];
 
 export function worksFor(serviceSlug: string) {
