@@ -291,7 +291,7 @@ export const works: Work[] = [
     title: "Nuova costruzione",
     place: "Tavazzano",
     summary:
-      "Edificio in costruzione a Tavazzano: struttura in cemento armato, murature in laterizio e cappotto in corso.",
+      "Edificio a Tavazzano: struttura in cemento armato, murature, cappotto e vista a lavori conclusi.",
     images: [
       "/images/lavori/costruzioni-tavazzano-01.jpg",
       "/images/lavori/costruzioni-tavazzano-02.jpg",
@@ -300,6 +300,7 @@ export const works: Work[] = [
       "/images/lavori/costruzioni-tavazzano-05.jpg",
       "/images/lavori/costruzioni-tavazzano-06.jpg",
       "/images/lavori/costruzioni-tavazzano-07.jpg",
+      "/images/lavori/costruzioni-tavazzano-08.jpg",
     ],
   },
   {
@@ -413,6 +414,7 @@ export const works: Work[] = [
     summary:
       "Bagno con rivestimento grigio, termoarredo, sanitari e piatto doccia.",
     images: [
+      "/images/lavori/ristrutturazioni-bagno-4-01.jpg",
       "/images/lavori/ristrutturazioni-bagno-4-02.jpg",
       "/images/lavori/ristrutturazioni-bagno-4-04.jpg",
       "/images/lavori/ristrutturazioni-bagno-4-03.jpg",
@@ -444,6 +446,23 @@ export const works: Work[] = [
       "/images/lavori/impianti-idraulici-pavimento-02.jpg",
       "/images/lavori/impianti-idraulici-pavimento-03.jpg",
       "/images/lavori/impianti-idraulici-pavimento-04.jpg",
+    ],
+  },
+  {
+    slug: "centrale-tavazzano",
+    service: "impianti-idraulici",
+    title: "Centrale termica",
+    place: "Tavazzano",
+    summary:
+      "Impianto con pompe di calore, accumuli e tubazioni, in centrale e in copertura.",
+    images: [
+      "/images/lavori/impianti-idraulici-tavazzano-07.jpg",
+      "/images/lavori/impianti-idraulici-tavazzano-06.jpg",
+      "/images/lavori/impianti-idraulici-tavazzano-03.jpg",
+      "/images/lavori/impianti-idraulici-tavazzano-01.jpg",
+      "/images/lavori/impianti-idraulici-tavazzano-05.jpg",
+      "/images/lavori/impianti-idraulici-tavazzano-04.jpg",
+      "/images/lavori/impianti-idraulici-tavazzano-02.jpg",
     ],
   },
 ];
